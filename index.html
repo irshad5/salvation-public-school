@@ -3,12 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salvation Public School | Excellence in Education & Research</title>
+  <title>Salvation Public School | Excellence in Education</title>
   <!-- Google Fonts: Inter (English) + Noto Sans Devanagari (Unicode Hindi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Hero Banner Slideshow Styles (you can move these into css/style.css) */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+    }
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55); /* Dark tint so text stays readable */
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-dots {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .hero-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .hero-dot.active {
+      background: #fff;
+      transform: scale(1.2);
+    }
+  </style>
 </head>
 <body>
 
@@ -19,7 +79,7 @@
         <div class="logo-placeholder">SPS</div>
         <div>
           <span class="brand-name">Salvation Public School</span>
-          <span class="brand-tagline">Learn · Research · Lead</span>
+          <span class="brand-tagline">Learn · Grow · Lead</span>
         </div>
       </a>
 
@@ -31,7 +91,6 @@
         <a href="#academics">Academics</a>
         <a href="#admissions">Admissions</a>
         <a href="#facilities">Facilities</a>
-        <a href="#journal">Journal</a>
         <a href="#gallery">Gallery</a>
         <a href="#notices">Notices</a>
         <a href="#downloads">Downloads</a>
@@ -44,22 +103,31 @@
   <div class="ticker-bar">
     <div class="container ticker-inner">
       <span class="ticker-label">Latest Notice</span>
-      <p class="ticker-text">Admissions open for Academic Session 2027–28 · Journal Manuscript Submission Deadline: March 31, 2027.</p>
+      <p class="ticker-text">Admissions open for Academic Session 2027–28 · Visit the school office or apply online today.</p>
     </div>
   </div>
 
-  <!-- 1. HOME PAGE -->
+  <!-- 1. HOME PAGE (With Auto-Sliding Banner) -->
   <section id="home" class="hero">
+    <div class="hero-slides" id="heroSlides">
+      <!-- Replace these image paths with your actual banner photos -->
+      <div class="hero-slide active" style="background-image: url('images/slide/banner-1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/slide/banner-2.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/slide/banner-.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
     <div class="container hero-content">
       <h1>Welcome to Salvation Public School</h1>
-      <p>Nurturing curious minds through strong academics, character building, cultural values, and scholarly research.</p>
+      <p>Nurturing curious minds through strong academics, character building, cultural values, and holistic growth.</p>
       <div class="quick-links">
         <a href="#admissions" class="btn btn-primary">Admissions</a>
         <a href="#academics" class="btn btn-secondary">Academics</a>
         <a href="#gallery" class="btn btn-outline">Gallery</a>
-        <a href="#journal" class="btn btn-outline">Academic Journal</a>
       </div>
     </div>
+
+    <div class="hero-dots" id="heroDots" aria-label="Banner slide navigation"></div>
   </section>
 
   <!-- Academic Highlights -->
@@ -68,7 +136,7 @@
       <div class="stat-card"><h3>100%</h3><p>Board Examination Pass Rate</p></div>
       <div class="stat-card"><h3>12+</h3><p>Qualified Subject Departments</p></div>
       <div class="stat-card"><h3>25+</h3><p>Annual Sports & Cultural Events</p></div>
-      <div class="stat-card"><h3>50+</h3><p>Published Journal Articles</p></div>
+      <div class="stat-card"><h3>100%</h3><p>Smart & Digital Classrooms</p></div>
     </div>
   </section>
 
@@ -88,7 +156,7 @@
         <div class="card">
           <h3>Vision, Mission & Objectives</h3>
           <p><strong>Vision:</strong> To empower students to become responsible, compassionate, and innovative global citizens.</p>
-          <p><strong>Mission:</strong> To blend strong academic foundations with critical thinking, ethics, and research-oriented learning.</p>
+          <p><strong>Mission:</strong> To blend strong academic foundations with critical thinking, ethics, and experiential learning.</p>
         </div>
       </div>
 
@@ -100,7 +168,7 @@
         </div>
         <div class="card message-card">
           <h3>Message from the Principal</h3>
-          <p>"We believe in nurturing every child's unique potential through dedicated faculty, balanced academics, sports, and our institutional academic journal that gives teachers and students a scholarly voice."</p>
+          <p>"We believe in nurturing every child's unique potential through dedicated faculty, balanced academics, sports, and co-curricular activities that build confidence and lifelong values."</p>
           <span class="signature">— Principal</span>
         </div>
       </div>
@@ -166,7 +234,7 @@
         <div class="card">
           <h3>Online Admission Enquiry</h3>
           <!-- Replace action URL with your Formspree endpoint or Google Form embed -->
-          <form id="admissionForm" class="styled-form">
+          <form id="admissionForm" class="styled-form" action="#" method="POST">
             <input type="text" name="student_name" placeholder="Student Full Name" required />
             <input type="text" name="class_applying" placeholder="Class Applying For" required />
             <input type="tel" name="phone" placeholder="Parent Contact Number" required />
@@ -189,69 +257,21 @@
       </div>
       <div class="grid-4">
         <div class="card"><h3>Smart Classrooms</h3><p>Well-ventilated, digitally equipped classrooms for interactive learning.</p></div>
-        <div class="card"><h3>Library</h3><p>Rich collection of academic books, journals, reference materials, and Hindi/English literature.</p></div>
+        <div class="card"><h3>Library</h3><p>Rich collection of academic books, reference materials, and Hindi/English literature.</p></div>
         <div class="card"><h3>Sports & Activities</h3><p>Dedicated playgrounds, indoor games, yoga, music, and debate clubs.</p></div>
         <div class="card"><h3>Transportation</h3><p>Safe and GPS-tracked school bus routes covering nearby neighborhoods.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 6, 11–15. JOURNAL & MANUSCRIPT GUIDELINES -->
-  <section id="journal" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>School Academic Journal</h2>
-        <p>A platform for educational articles, research papers, social/economic perspectives, literature, and institutional updates by teachers, students, and invited contributors.</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Manuscript Formatting & Submission Rules</h3>
-          <ul class="clean-list">
-            <li><strong>Article Title:</strong> 16-point font size.</li>
-            <li><strong>Main Text:</strong> 12-point font size.</li>
-            <li><strong>Headings:</strong> Title Case.</li>
-            <li><strong>Page Setup:</strong> A4 size, 1-inch margins on all sides.</li>
-            <li><strong>Hindi Articles:</strong> Unicode-compatible Hindi font (e.g., Noto Sans Devanagari / Mangal).</li>
-            <li><strong>Abstract:</strong> Mandatory, <strong>200–250 words</strong>.</li>
-            <li><strong>Keywords:</strong> <strong>3–6 keywords</strong> in <strong>lowercase</strong>.</li>
-            <li><strong>Word Limit:</strong> <strong>2,000 to 5,000 words</strong>.</li>
-            <li><strong>File Format:</strong> Microsoft Word only (<strong>.doc</strong> or <strong>.docx</strong>).</li>
-          </ul>
-          <a href="downloads/journal-template.docx" class="btn btn-secondary mt-10" download>Download .docx Template</a>
-        </div>
-
-        <div class="card">
-          <h3>Submit Manuscript Details</h3>
-          <p class="small-note">Pre-check your abstract word count and keywords below before uploading your <strong>.doc/.docx</strong> file.</p>
-          <form id="journalForm" class="styled-form">
-            <input type="text" id="jTitle" placeholder="Article Title" required />
-            <input type="text" id="jAuthor" placeholder="Author Name (Teacher / Student / Contributor)" required />
-            <textarea id="jAbstract" rows="4" placeholder="Paste Abstract here (200–250 words required)" required></textarea>
-            <div class="helper-text" id="abstractCount">Word count: 0 / 200–250</div>
-            <input type="text" id="jKeywords" placeholder="3–6 lowercase keywords, comma-separated (e.g. education, literacy, policy)" required />
-            <input type="file" id="jFile" accept=".doc,.docx" required />
-            <button type="submit" class="btn btn-primary">Validate & Submit</button>
-            <p class="form-status" id="journalStatus"></p>
-          </form>
-        </div>
-      </div>
-
-      <!-- Sample Unicode Hindi Support Demonstration -->
-      <div class="card mt-20 hindi-sample">
-        <h3>Featured Hindi Article Preview (Unicode Devanagari)</h3>
-        <p class="hindi-text"><strong>शिक्षा और समाज का विकास:</strong> गुणवत्तापूर्ण शिक्षा न केवल व्यक्ति के बौद्धिक स्तर को बढ़ाती है, बल्कि एक सशक्त, संवेदनशील और प्रगतिशील समाज की नींव भी रखती है।</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. GALLERY -->
-  <section id="gallery" class="section bg-light">
+  <!-- 6. GALLERY -->
+  <section id="gallery" class="section">
     <div class="container">
       <div class="section-header">
         <h2>Photo Gallery</h2>
-        <p>Moments from our annual functions, celebrations, sports, and exhibitions.</p>
+        <p>Moments from our annual functions, celebrations, sports, and exhibitions. Click any photo to enlarge.</p>
       </div>
+
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="annual">Annual Function</button>
@@ -259,17 +279,41 @@
         <button class="filter-btn" data-filter="sports">Sports</button>
         <button class="filter-btn" data-filter="cultural">Cultural & Exhibitions</button>
       </div>
+
       <div class="grid-4 gallery-grid">
-        <div class="gallery-item" data-category="annual">Annual Day Celebration</div>
-        <div class="gallery-item" data-category="national">Independence Day Flag Hoisting</div>
-        <div class="gallery-item" data-category="sports">Inter-House Athletics Meet</div>
-        <div class="gallery-item" data-category="cultural">Science & Art Exhibition</div>
+        <figure class="gallery-item" data-category="annual">
+          <img src="images/annual-day.jpg" alt="Annual Day Celebration" loading="lazy" />
+          <figcaption>Annual Day Celebration</figcaption>
+        </figure>
+        <figure class="gallery-item" data-category="national">
+          <img src="images/independence-day.jpg" alt="Independence Day Flag Hoisting" loading="lazy" />
+          <figcaption>Independence Day Flag Hoisting</figcaption>
+        </figure>
+        <figure class="gallery-item" data-category="sports">
+          <img src="images/sports-meet.jpg" alt="Inter-House Athletics Meet" loading="lazy" />
+          <figcaption>Inter-House Athletics Meet</figcaption>
+        </figure>
+        <figure class="gallery-item" data-category="cultural">
+          <img src="images/science-exhibition.jpg" alt="Science & Art Exhibition" loading="lazy" />
+          <figcaption>Science & Art Exhibition</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 8. NOTICE BOARD -->
-  <section id="notices" class="section">
+  <!-- Lightbox Popup Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <!-- 7. NOTICE BOARD -->
+  <section id="notices" class="section bg-light">
     <div class="container">
       <div class="section-header">
         <h2>Notice Board & Announcements</h2>
@@ -291,8 +335,8 @@
     </div>
   </section>
 
-  <!-- 9. DOWNLOAD CENTRE -->
-  <section id="downloads" class="section bg-light">
+  <!-- 8. DOWNLOAD CENTRE -->
+  <section id="downloads" class="section">
     <div class="container">
       <div class="section-header">
         <h2>Download Centre</h2>
@@ -304,13 +348,12 @@
         <div class="card download-card"><span>Class-wise Syllabus</span><a href="downloads/syllabus.pdf" class="text-link" download>Download</a></div>
         <div class="card download-card"><span>Exam Date Sheets</span><a href="downloads/date-sheet.pdf" class="text-link" download>Download</a></div>
         <div class="card download-card"><span>Holiday Homework</span><a href="downloads/holiday-homework.pdf" class="text-link" download>Download</a></div>
-        <div class="card download-card"><span>Journal .docx Template</span><a href="downloads/journal-template.docx" class="text-link" download>Download</a></div>
       </div>
     </div>
   </section>
 
-  <!-- 10. CONTACT US -->
-  <section id="contact" class="section">
+  <!-- 9. CONTACT US -->
+  <section id="contact" class="section bg-light">
     <div class="container">
       <div class="section-header">
         <h2>Contact Us</h2>
@@ -349,5 +392,45 @@
   </footer>
 
   <script src="js/script.js"></script>
+  <script>
+    // Hero Banner Auto-Slideshow (4 seconds per slide)
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dotsContainer = document.getElementById('heroDots');
+      if (!slides.length || !dotsContainer) return;
+
+      let currentSlide = 0;
+      const slideInterval = 4000; // Change to 3000 for 3s, 5000 for 5s
+
+      // Create navigation dots
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'hero-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          goToSlide(idx);
+          resetTimer();
+        });
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = dotsContainer.querySelectorAll('.hero-dot');
+
+      function goToSlide(index) {
+        slides[currentSlide].classList.remove('active');
+        dots[currentSlide].classList.remove('active');
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+      }
+
+      let timer = setInterval(() => goToSlide(currentSlide + 1), slideInterval);
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goToSlide(currentSlide + 1), slideInterval);
+      }
+    });
+  </script>
 </body>
 </html>

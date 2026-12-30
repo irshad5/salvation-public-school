@@ -13,7 +13,7 @@ mainNav.querySelectorAll('a').forEach((link) => {
 
 // Gallery Category Filter
 const filterBtns = document.querySelectorAll('.filter-btn');
-const galleryItems = document.querySelectorAll('.gallery-item');
+const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
 
 filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -23,12 +23,80 @@ filterBtns.forEach((btn) => {
 
     galleryItems.forEach((item) => {
       if (filter === 'all' || item.dataset.category === filter) {
-        item.style.display = 'grid';
+        item.style.display = 'block';
       } else {
         item.style.display = 'none';
       }
     });
   });
+});
+
+// Gallery Lightbox Popup
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+
+let visibleItems = [];
+let currentIndex = 0;
+
+function openLightbox(index) {
+  visibleItems = galleryItems.filter((item) => item.style.display !== 'none');
+  currentIndex = index;
+  updateLightboxImage();
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+
+function updateLightboxImage() {
+  const item = visibleItems[currentIndex];
+  const img = item.querySelector('img');
+  const caption = item.querySelector('figcaption');
+  lightboxImg.src = img.src;
+  lightboxImg.alt = img.alt;
+  lightboxCaption.textContent = caption ? caption.textContent : img.alt;
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+}
+
+function showPrev() {
+  currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+  updateLightboxImage();
+}
+
+function showNext() {
+  currentIndex = (currentIndex + 1) % visibleItems.length;
+  updateLightboxImage();
+}
+
+galleryItems.forEach((item) => {
+  item.addEventListener('click', () => {
+    visibleItems = galleryItems.filter((el) => el.style.display !== 'none');
+    const idx = visibleItems.indexOf(item);
+    openLightbox(idx);
+  });
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxPrev.addEventListener('click', showPrev);
+lightboxNext.addEventListener('click', showNext);
+
+// Close when clicking the dark backdrop
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+// Keyboard navigation (Esc, Left, Right)
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') showPrev();
+  if (e.key === 'ArrowRight') showNext();
 });
 
 // Live Word Count for Journal Abstract (200–250 words)
